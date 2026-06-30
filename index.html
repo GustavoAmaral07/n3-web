@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Posts &amp; Usuários</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite">
+    <div class="spinner"></div>
+    <p>Carregando dados...</p>
+  </div>
+
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+  <div id="modal-overlay" class="modal-overlay" style="display:none;" role="dialog" aria-modal="true"
+    aria-labelledby="modal-edit-title">
+    <div class="modal">
+
+      <div id="modal-edit-content">
+        <h2 id="modal-edit-title">Editar</h2>
+        <div id="modal-fields"></div>
+        <div class="modal-actions">
+          <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+          <button class="btn-primary" onclick="saveEdit()">Salvar</button>
+        </div>
+      </div>
+
+      <div id="modal-delete-content" style="display:none;">
+        <h2>Confirmar exclusão</h2>
+        <p id="modal-delete-msg" class="modal-delete-text"></p>
+        <div class="modal-actions">
+          <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+          <button class="btn-danger" onclick="confirmDeleteAction()">Remover</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <header>
+    <h1>Posts &amp; Usuários</h1>
+
+    <div class="tabs" role="tablist">
+      <button id="tab-posts" role="tab" aria-selected="true" aria-controls="posts-section"
+        onclick="showTab('posts')">Posts</button>
+      <button id="tab-users" role="tab" aria-selected="false" aria-controls="users-section"
+        onclick="showTab('users')">Usuários</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="posts-section" role="tabpanel" aria-labelledby="tab-posts">
+      <form class="form-box" onsubmit="handleAddPost(event)" novalidate>
+        <div class="field-wrapper">
+          <input id="post-title" type="text" placeholder="Título" aria-label="Título do post" autocomplete="off" />
+          <span class="field-error" id="post-title-error" aria-live="polite"></span>
+        </div>
+        <div class="field-wrapper">
+          <input id="post-body" type="text" placeholder="Conteúdo" aria-label="Conteúdo do post" autocomplete="off" />
+          <span class="field-error" id="post-body-error" aria-live="polite"></span>
+        </div>
+        <button type="submit">Adicionar</button>
+      </form>
+      <p id="posts-empty" class="empty-state" style="display:none;">Nenhum post encontrado.</p>
+      <ul id="posts-list" aria-label="Lista de posts"></ul>
+    </section>
+
+    <section id="users-section" role="tabpanel" aria-labelledby="tab-users" style="display:none;">
+      <form class="form-box" onsubmit="handleAddUser(event)" novalidate>
+        <div class="field-wrapper">
+          <input id="user-name" type="text" placeholder="Nome" aria-label="Nome do usuário" autocomplete="off" />
+          <span class="field-error" id="user-name-error" aria-live="polite"></span>
+        </div>
+        <div class="field-wrapper">
+          <input id="user-email" type="email" placeholder="Email" aria-label="Email do usuário" autocomplete="off" />
+          <span class="field-error" id="user-email-error" aria-live="polite"></span>
+        </div>
+        <button type="submit">Adicionar</button>
+      </form>
+      <p id="users-empty" class="empty-state" style="display:none;">Nenhum usuário encontrado.</p>
+      <ul id="users-list" aria-label="Lista de usuários"></ul>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

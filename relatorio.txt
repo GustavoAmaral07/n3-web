@@ -1,0 +1,65 @@
+# Relatório N3 — Heurísticas de Nielsen
+
+---
+
+# Heurísticas Mais Importantes
+
+-H1: Visibilidade do Estado do Sistema:** a aplicação faz requisições assíncronas, exigindo feedback visual durante o carregamento e após cada ação.
+-H3: Controle e Liberdade do Usuário:** exclusão é irreversível; o usuário precisa de uma etapa de confirmação.
+-H4: Consistência e Padrões:** o projeto original misturava `prompt()`/`alert()` nativos com UI customizada, quebrando a identidade visual.
+-H5: Prevenção de Erros:** formulários sem validação permitiam submissões inválidas e exclusões acidentais.
+-H9: Reconhecimento e Recuperação de Erros:** `alert('Preencha os campos')` não indicava qual campo estava errado.
+
+---
+
+# Problemas Identificados
+
+1 - Função `showTab()` nunca definida (bug crítico — abas não funcionavam) - H1 
+2 - Nenhum indicador de carregamento durante requisições à API - H1 
+3 - Exclusão sem confirmação — clique acidental = perda imediata - H3 & H5 
+4 - Edição via `prompt()` nativo, inconsistente com o restante da UI - H4 
+5 - Validação com `alert()` genérico sem indicar o campo problemático - H9 
+6 - Campos não limpos após adição bem-sucedida - H1 
+7 - Sem tratamento de erros de rede - H1 & H9 
+8 - Lista vazia sem mensagem explicativa - H1 
+9 - Campo de e-mail aceitava qualquer string - H5
+
+---
+
+# Melhorias Implementadas
+
+1 - Implementação da função `showTab()` - H1
+2 - Overlay de carregamento com spinner animado - H1
+3 - Notificações toast para todas as ações - H1
+4 - Tratamento de erros de rede com mensagem ao usuário - H1 & H9
+5 - Modal de confirmação antes de excluir - H3 & H5
+6 - Modal de edição customizado em HTML/CSS (substitui `prompt()`) - H4
+7 - Validação inline com mensagem por campo - H9
+8 - Borda vermelha no campo inválido - H9
+9 - Limpeza automática dos campos após adição - H1
+10 - Validação de formato de e-mail com regex - H5
+11 - Mensagem de estado vazio nas listas - H1
+12 - Fechamento do modal com `Escape` e clique fora - H3
+13 - Atributos ARIA (`role`, `aria-selected`, `aria-live`) - H1
+14 - Efeitos de hover/foco com transições CSS - H4
+
+---
+
+# Como as Melhorias Foram Implementadas
+
+As melhorias envolveram os três arquivos do projeto:
+
+- **`script.js`:** funções `showLoading()`/`hideLoading()` controlam o overlay dentro de `try/finally`; `showToast()` exibe notificações com auto-dismiss; `openDeleteModal()` e `openEditModal()` substituem os diálogos nativos; `setFieldError()` marca campos inválidos com mensagem específica.
+- **`index.html`:** adicionados `<div id="loading-overlay">`, `<div id="toast">`, modal unificado com dois modos (edição e confirmação), `<span class="field-error">` abaixo de cada campo, e atributos ARIA em toda a estrutura.
+- **`style.css`:** animação `@keyframes spin` para o spinner; classe `.invalid` com borda vermelha; `.toast` com transição de entrada/saída; estilos para os modais e estado de foco.
+
+---
+
+# Benefícios para o Usuário
+
+Transparência: o usuário sempre sabe o que está acontecendo (carregando, sucesso, erro).
+Segurança: confirmação de exclusão evita perdas acidentais.
+Consistência: toda interação ocorre dentro do mesmo design, sem diálogos nativos.
+Correção rápida: erros são sinalizados no próprio campo, sem ambiguidade.
+Eficiência: campos limpos automaticamente agilizam inserções consecutivas.
+Acessibilidade: atributos ARIA tornam a interface compatível com leitores de tela.
